@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PAK MALL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#eafff0,#ffffff);
+    padding-top:80px;
+}
+
+/* NAVBAR */
+.navbar{
+    background:#fff;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+}
+
+.logo{font-size:35px;font-weight:bold;}
+.logo span{color:#53b63b;}
+
+.menu{display:flex;gap:30px;}
+.menu a{text-decoration:none;color:#222;font-weight:bold;}
+
+.icons{display:flex;gap:20px;font-size:22px;}
+
+/* DASHBOARD */
+.dashboard{
+    width:350px;
+    background:linear-gradient(180deg,#0f9d58,#0b6b3a);
+    color:white;
+    padding:25px;
+    box-shadow:10px 0 30px rgba(0,0,0,0.15);
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:13px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:white;
+    color:#0f9d58;
+    font-weight:600;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    margin-top:18px;
+    background:rgba(255,255,255,0.15);
+    border-radius:10px;
+}
+
+th,td{
+    padding:8px;
+    color:white;
+    font-size:13px;
+}
+
+/* PRODUCTS */
+.products{
+    flex:1;
+    padding:40px;
+    overflow:auto;
+    background:linear-gradient(135deg,#f5fff9,#ffffff);
+}
+
+.title{
+    text-align:center;
+    font-size:32px;
+    font-weight:700;
+    color:#0f9d58;
+    letter-spacing:2px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:13px;
+    color:#777;
+    margin-top:5px;
+    margin-bottom:30px;
+}
+
+/* ✅ FIXED: 2 CARDS PER ROW */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:25px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+.card{
+    position:relative;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:#0f9d58;
+    color:white;
+    font-size:11px;
+    padding:5px 10px;
+    border-radius:20px;
+}
+
+.card h3{
+    font-size:18px;
+    margin-top:10px;
+    color:#222;
+}
+
+.price{
+    margin-top:8px;
+    font-size:16px;
+    font-weight:600;
+    color:#0f9d58;
+}
+
+.buy{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#0f9d58,#12c06a);
+    color:white;
+    font-weight:600;
+}
+
+/* POPUP */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-box{
+    background:rgba(20,20,20,0.95);
+    color:white;
+    padding:25px;
+    border-radius:16px;
+    text-align:center;
+}
+
+#popupIcon{font-size:40px;margin-bottom:10px;}
+
+.popup.success #popupIcon{color:#00ff99;}
+.popup.error #popupIcon{color:#ff4d4d;}
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+
+/* Laptop */
+@media (max-width:1200px){
+
+.dashboard{
+    width:300px;
+}
+
+.products{
+    padding:30px;
+}
+
+.card img{
+    width:100% !important;
+    margin-left:0 !important;
+}
+
+}
+
+
+/* Tablet */
+@media (max-width:992px){
+
+body{
+    flex-direction:column;
+    overflow:auto;
+    height:auto;
+}
+
+.dashboard{
+    width:100%;
+    box-shadow:none;
+}
+
+.products{
+    width:100%;
+    padding:25px;
+}
+
+.grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.card img{
+    width:100% !important;
+    margin-left:0 !important;
+    border-radius:10px;
+}
+
+}
+
+
+/* Mobile */
+@media (max-width:768px){
+
+body{
+    padding-top:150px;
+}
+
+/* Navbar */
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+    padding:15px;
+}
+
+.logo{
+    font-size:28px;
+}
+
+.menu{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.icons{
+    font-size:20px;
+}
+
+/* Dashboard */
+
+.dashboard{
+    width:100%;
+    padding:20px;
+}
+
+.dashboard h2{
+    text-align:center;
+}
+
+.dashboard p{
+    text-align:center;
+}
+
+/* Products */
+
+.products{
+    padding:20px;
+}
+
+.title{
+    font-size:26px;
+}
+
+.subtitle{
+    font-size:12px;
+}
+
+.grid{
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.card{
+    padding:20px;
+}
+
+.card img{
+    width:100% !important;
+    margin-left:0 !important;
+}
+
+.buy{
+    font-size:16px;
+}
+
+table{
+    display:block;
+    overflow-x:auto;
+}
+
+}
+
+
+/* Small Mobile */
+@media (max-width:480px){
+
+body{
+    padding-top:170px;
+}
+
+.logo{
+    font-size:24px;
+}
+
+.menu a{
+    font-size:15px;
+}
+
+.dashboard{
+    padding:15px;
+}
+
+input,
+button{
+    font-size:15px;
+}
+
+.title{
+    font-size:22px;
+}
+
+.subtitle{
+    font-size:11px;
+}
+
+.card{
+    padding:15px;
+}
+
+.card h3{
+    font-size:17px;
+}
+
+.buy{
+    padding:12px;
+}
+
+.popup-box{
+    width:90%;
+    padding:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo"><span>PAK</span> MALL</div>
+
+    <div class="menu">
+        <a href="Umer Store.html">HOME</a>
+        <a href="Prducts.html">SHOP</a>
+    </div>
+
+    <div class="icons">
+        <i class="fas fa-search"></i>
+        <i class="fas fa-user"></i>
+        <i class="fas fa-shopping-cart"></i>
+    </div>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+    <h2>PAK MALL</h2>
+    <p>Luxury Admin Panel</p>
+
+    <input id="name" placeholder="Enter Name">
+    <input id="pno" placeholder="Product No">
+    <input id="qty" placeholder="Quantity">
+    <input id="address" placeholder="Address">
+    <input id="phone" placeholder="Phone Number">
+    
+
+    <button onclick="addData()">ADD PRODUCT</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>P.No</th>
+                <th>Qty</th>
+            </tr>
+        </thead>
+        <tbody id="tableData"></tbody>
+    </table>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products">
+    <h1 class="title">OUR PRODUCTS</h1>
+    <p class="subtitle">Premium Collection • Best Quality • Low Price</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="badge">01</div>
+            <img src="Clock.png" style="width: 300px; margin-left: 27px; border-radius: 10px;">
+            <h3>Stylish Clock</h3>
+            <button class="buy">500 PKR</button>
+        </div>
+
+        <div class="card">
+            <div class="badge">02</div>
+            <img src="Purse.png" style="width: 300px; margin-left: 27px; border-radius: 10px;">
+            <h3>Stylish handbag</h3>
+            <button class="buy">1150 PKR</button>
+        </div>
+
+        <div class="card">
+            <div class="badge">03</div>
+            <img src="Laptop Cover.png" style="width: 300px; margin-left: 27px; border-radius: 10px;">
+            <h3>Laptop Cover</h3>
+            <button class="buy">600 PKR</button>
+        </div>
+
+        <div class="card">
+            <div class="badge">04</div>
+            <img src="Shirt.png" style="width: 300px; margin-left: 27px; border-radius: 10px;">
+            <h3>Fancy Shirts</h3>
+            <button class="buy">1000</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <div id="popupIcon">✔</div>
+        <h2 id="popupTitle">Success</h2>
+        <p id="popupMsg"></p>
+    </div>
+</div>
+
+<script>
+
+const API_URL = "https://script.google.com/macros/s/AKfycbxL2CI7jHssxp_5FWzq3wpdsMeBxTJds2U-vtYr8t3oDNnT12EiRnS3wieXGWhsmCNHQQ/exec";
+
+function showPopup(type, title, message){
+    const popup = document.getElementById("popup");
+
+    popup.className = "popup " + type;
+    document.getElementById("popupTitle").innerText = title;
+    document.getElementById("popupMsg").innerText = message;
+
+    document.getElementById("popupIcon").innerHTML =
+        type === "success" ? "✔" : "✖";
+
+    popup.style.display = "flex";
+
+    setTimeout(()=>{
+        popup.style.display="none";
+    },100);
+}
+
+function addData(){
+
+let name=document.getElementById("name").value;
+let pno=document.getElementById("pno").value;
+let qty=document.getElementById("qty").value;
+let address=document.getElementById("address").value;
+let phone=document.getElementById("phone").value;
+if(!name || !pno || !qty || !address || !phone){
+    showPopup("error","Missing Fields ❌","Please fill all fields");
+    return;
+}
+
+document.getElementById("tableData").innerHTML += `
+<tr>
+<td>${name}</td>
+<td>${pno}</td>
+<td>${qty}</td>
+</tr>
+`;
+
+fetch(API_URL,{
+    method:"POST",
+   body:JSON.stringify({name,pno,qty,address,phone}),
+    headers:{"Content-Type":"text/plain"}
+})
+.then(()=>{
+    showPopup("success","Order Done 🎉","Thanks for your order!");
+})
+.catch(()=>{
+    showPopup("error","Error ❌","Data send failed");
+});
+
+}
+
+</script>
+
+</body>
+</html>
